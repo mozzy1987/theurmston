@@ -4,12 +4,23 @@
 
 let context = null;
 let noiseBuffer = null;
+let unlocked = false;
 
 /**
- * Creates or wakes the audio system. iPads only allow sound to start from a tap
- * or key press, so call this at the start of the Draw handler, before any await.
+ * Creates or wakes the audio system. iPhones and iPads only allow sound to start
+ * from a tap or key press, so call this at the start of the Draw handler, before any await.
  */
 export function prepareSound() {
+  try {
+    // iPhone/iPad: treat the clicks like video sound, so they still play when the
+    // ring/silent switch is on. The volume buttons still control the level.
+    if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+      navigator.audioSession.type = "playback";
+    }
+  } catch {
+    // Older systems don't support this; carry on.
+  }
+
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
@@ -17,7 +28,17 @@ export function prepareSound() {
       context = new AudioContextClass();
       noiseBuffer = createNoiseBuffer(context);
     }
-    if (context.state === "suspended") context.resume().catch(() => {});
+    if (context.state !== "running") context.resume().catch(() => {});
+
+    // Older iPhones/iPads only unlock sound once something has been played inside
+    // the tap itself, so play one silent sample the first time.
+    if (!unlocked) {
+      const silent = context.createBufferSource();
+      silent.buffer = context.createBuffer(1, 1, 22050);
+      silent.connect(context.destination);
+      silent.start(0);
+      unlocked = true;
+    }
   } catch {
     context = null; // Sound is optional; the draw must never fail because of it.
   }
@@ -28,7 +49,11 @@ export function prepareSound() {
  * `frame` varies the tone slightly so a run of clicks doesn't sound robotic.
  */
 export function playClick(frame = 0) {
-  if (!context || !noiseBuffer || context.state !== "running") return;
+  if (!context || !noiseBuffer) return;
+  if (context.state !== "running") {
+    context.resume().catch(() => {}); // e.g. after a phone call or the screen locking
+    return;
+  }
   try {
     const now = context.currentTime;
     const source = context.createBufferSource();
