@@ -10,14 +10,15 @@ The interface uses The Urmston's official cream wordmark and green, cream and br
 - Draw without replacement using the browser's cryptographically secure random-number generator.
 - Remove modulo bias with rejection sampling rather than `Math.random()` or a direct modulo operation.
 - Save each result, order, timestamp and session to browser-local storage before its reveal animation.
-- Run a full-screen number sequence, then hold the securely selected result on screen for a few seconds before returning to the board.
+- Run a full-screen number sequence, then hold the securely selected result on screen for a few seconds before returning to the board. The sequence only flashes numbers that are still in play, never ones already drawn, and is display only: the result is fixed and saved before it starts.
 - Use the protected **Clear draw** button to begin a fresh session; a confirmation prevents accidental clearing and the previous session remains stored.
 - Show the current result, full number grid and ordered draw history in a responsive TV layout.
 - Fit the complete 1–200 or 1–250 board into one landscape TV viewport without page scrolling.
-- Use `Space` or `Enter` as a keyboard shortcut for Draw.
+- Press `Space` (or `Enter`) to draw; the Draw button shows this hint. The shortcut always means Draw, even if Clear draw or Export CSV still has focus after being clicked, and holding the key down does not queue extra draws.
+- Use **Export CSV** in the Draw history panel to download every result stored on this device, including sessions that were cleared, with session, range, draw order, number and local and UTC times. On an iPad running from the Home Screen it opens the share sheet so the file can be saved to Files, AirDropped or emailed.
 - Cache the complete app locally for offline use after one successful online visit.
 
-Timed sponsor pages, adverts, export tools, backup controls, full-screen controls and other operator tools are intentionally not included in this TV version.
+Timed sponsor pages, adverts, backup/restore controls, full-screen controls and other operator tools are intentionally not included in this TV version.
 
 ## Local persistence
 
@@ -73,4 +74,4 @@ With Node.js 20 or newer installed:
 npm test
 ```
 
-The automated tests verify rejection-sampling boundaries, biased-tail rejection, valid index mapping, no duplicates through a complete 250-number session, session ordering and stored-data validation.
+The automated tests verify rejection-sampling boundaries, biased-tail rejection, valid index mapping, no duplicates through a complete 250-number session, animation frames that never show drawn numbers, session ordering, stored-data validation and the CSV export format.

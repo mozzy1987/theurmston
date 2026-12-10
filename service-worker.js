@@ -1,4 +1,4 @@
-const CACHE_NAME = "vault-draw-v9";
+const CACHE_NAME = "vault-draw-v10";
 const APP_SHELL = [
   "./",
   "./index.html",

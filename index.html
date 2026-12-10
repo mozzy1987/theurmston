@@ -55,6 +55,7 @@
             <span class="button-copy">
               <strong>Draw</strong>
               <small id="draw-button-meta">200 numbers available</small>
+              <small class="button-hint" id="draw-button-hint">or press Space</small>
             </span>
           </button>
 
@@ -80,7 +81,10 @@
           <div>
             <h2 id="history-title">Draw history</h2>
           </div>
-          <span class="history-total" id="history-total">0 results</span>
+          <div class="history-actions">
+            <span class="history-total" id="history-total">0 results</span>
+            <button class="export-button" id="export-button" type="button" disabled title="Download every result on this device as a CSV file">Export CSV</button>
+          </div>
         </div>
         <ol class="history-list" id="history-list">
           <li class="empty-history" id="empty-history">

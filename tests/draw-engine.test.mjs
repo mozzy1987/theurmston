@@ -5,6 +5,7 @@ import {
   DRAW_ENGINE_CONSTANTS,
   createNumberPool,
   drawFromPool,
+  pickDisplayNumber,
   rejectionLimit,
   uniformIndex,
 } from "../draw-engine.js";
@@ -53,4 +54,24 @@ test("boundary values map only to valid indices", () => {
     const index = uniformIndex(size, () => lastAccepted);
     assert.ok(index >= 0 && index < size);
   }
+});
+
+test("animation frames only show numbers still in play and never repeat back-to-back", () => {
+  const pool = createNumberPool(200);
+  const drawn = new Set();
+  for (let i = 0; i < 150; i += 1) drawn.add(drawFromPool(pool));
+  const rollPool = [...pool, 999];
+  let previous = null;
+  for (let frame = 0; frame < 20000; frame += 1) {
+    const shown = pickDisplayNumber(rollPool, previous);
+    assert.ok(rollPool.includes(shown));
+    assert.ok(!drawn.has(shown), `already-drawn number ${shown} was shown`);
+    assert.notEqual(shown, previous);
+    previous = shown;
+  }
+});
+
+test("animation with one number left simply shows that number", () => {
+  assert.equal(pickDisplayNumber([42], 42), 42);
+  assert.throws(() => pickDisplayNumber([]), RangeError);
 });

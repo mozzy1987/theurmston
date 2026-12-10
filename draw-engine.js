@@ -53,6 +53,24 @@ export function drawFromPool(pool, randomUint32 = secureRandomUint32) {
   return number;
 }
 
+/**
+ * Picks a number to flash during the draw animation. Display only: the real
+ * result is already chosen and saved before the animation starts.
+ * Frames come only from `pool` (numbers still in play), so numbers that have
+ * already been drawn never appear, and the same number is not shown twice in a row.
+ */
+export function pickDisplayNumber(pool, previous = null, randomUint32 = secureRandomUint32) {
+  if (!Array.isArray(pool) || pool.length === 0) {
+    throw new RangeError("Cannot pick from an empty pool.");
+  }
+
+  let shown;
+  do {
+    shown = pool[uniformIndex(pool.length, randomUint32)];
+  } while (pool.length > 1 && shown === previous);
+  return shown;
+}
+
 function assertPoolSize(value) {
   if (!Number.isSafeInteger(value) || value < 1 || value > UINT32_RANGE) {
     throw new RangeError("Pool size must be an integer from 1 to 2^32.");

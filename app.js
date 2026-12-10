@@ -1,11 +1,13 @@
-import { createNumberPool, drawFromPool, uniformIndex } from "./draw-engine.js";
+import { createNumberPool, drawFromPool, pickDisplayNumber } from "./draw-engine.js";
 import {
   STORAGE_KEY,
   activateNewSession,
   appendDraw,
   buildRemainingNumbers,
+  countAllDraws,
   createEmptyLedger,
   findCurrentSession,
+  ledgerToCsv,
   loadLedger,
   saveLedger,
 } from "./state-store.js";
@@ -23,7 +25,9 @@ const elements = {
   rangeSelect: document.querySelector("#range-select"),
   drawButton: document.querySelector("#draw-button"),
   clearButton: document.querySelector("#clear-button"),
+  exportButton: document.querySelector("#export-button"),
   drawButtonMeta: document.querySelector("#draw-button-meta"),
+  drawButtonHint: document.querySelector("#draw-button-hint"),
   numberDisplay: document.querySelector("#number-display"),
   drawnNumber: document.querySelector("#drawn-number"),
   numberCaption: document.querySelector("#number-caption"),
@@ -75,8 +79,10 @@ function initialise() {
 function bindEvents() {
   elements.drawButton.addEventListener("click", handleDraw);
   elements.clearButton.addEventListener("click", handleClearDraw);
+  elements.exportButton.addEventListener("click", handleExport);
   elements.rangeSelect.addEventListener("change", handleRangeChange);
   document.addEventListener("keydown", handleKeyboard);
+  document.addEventListener("keyup", handleKeyRelease);
   window.addEventListener("storage", handleExternalStorageChange);
 }
 
@@ -85,6 +91,7 @@ async function handleDraw() {
   isDrawing = true;
   elements.drawButton.disabled = true;
   elements.clearButton.disabled = true;
+  elements.exportButton.disabled = true;
   elements.rangeSelect.disabled = true;
   elements.numberDisplay.classList.remove("reveal");
   elements.numberDisplay.classList.add("drawing");
@@ -162,9 +169,14 @@ async function playDrawSequence(result) {
   elements.overlayNumber.textContent = "—";
   document.body.classList.add("draw-overlay-open");
 
+  // Roll only through numbers still in play (plus this result). Numbers already
+  // drawn never flash up on screen. The result itself was fixed before this point.
+  const rollPool = [...remainingNumbers, result];
+  let shown = null;
   const startedAt = performance.now();
   while (performance.now() - startedAt < CONFIG.shuffleAnimationMs) {
-    elements.overlayNumber.textContent = String(uniformIndex(session.range) + 1);
+    shown = pickDisplayNumber(rollPool, shown);
+    elements.overlayNumber.textContent = String(shown);
     await wait(CONFIG.shuffleFrameMs);
   }
 
@@ -281,6 +293,8 @@ function updateControls() {
   elements.rangeSelect.disabled = session.draws.length > 0 || isDrawing;
   elements.drawButton.disabled = isDrawing || complete || !storageAvailable;
   elements.clearButton.disabled = isDrawing || session.draws.length === 0 || !storageAvailable;
+  elements.exportButton.disabled = isDrawing || countAllDraws(ledger) === 0;
+  elements.drawButtonHint.hidden = complete || !storageAvailable;
   if (!storageAvailable) elements.drawButtonMeta.textContent = "Reliable browser storage required";
   if (complete) {
     elements.drawTitle.textContent = "Draw complete";
@@ -304,12 +318,79 @@ function persistOrThrow() {
   storageAvailable = true;
 }
 
+function isDrawKey(event) {
+  const key = event.code === "Space" || event.key === " " || event.code === "Enter" || event.code === "NumpadEnter";
+  return key && !event.altKey && !event.ctrlKey && !event.metaKey;
+}
+
+// Space (or Enter) always means Draw, even when a button still has focus after
+// being clicked, so the keyboard can never trigger Clear draw or Export by accident.
 function handleKeyboard(event) {
-  if (event.target.matches("select, input, button")) return;
-  if (event.code === "Space" || event.code === "Enter") {
-    event.preventDefault();
-    handleDraw();
+  if (!isDrawKey(event)) return;
+  if (event.target instanceof Element && event.target.matches("select, input, textarea")) return;
+  event.preventDefault();
+  if (event.target instanceof HTMLButtonElement) event.target.blur();
+  if (event.repeat) return; // Holding the key down does not queue extra draws.
+  handleDraw();
+}
+
+// Browsers activate a focused button when Space is released; stop that so only one draw happens.
+function handleKeyRelease(event) {
+  if (isDrawKey(event) && event.target instanceof HTMLButtonElement) event.preventDefault();
+}
+
+async function handleExport() {
+  if (isDrawing) return;
+  elements.exportButton.blur();
+
+  let csv;
+  try {
+    csv = ledgerToCsv(ledger, { formatLocal: formatCsvLocal });
+  } catch (error) {
+    showToast(`Export failed: ${error.message}`);
+    return;
   }
+  if (!csv) {
+    showToast("There are no results to export yet.");
+    return;
+  }
+
+  const filename = `vault-draw-results-${fileStamp(new Date())}.csv`;
+  // The byte-order mark makes Excel open the file as UTF-8.
+  const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
+
+  // An iPad app added to the Home Screen cannot download files, so use the share sheet there.
+  if (navigator.standalone === true && typeof File === "function" && navigator.canShare) {
+    const file = new File([blob], filename, { type: "text/csv" });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "Vault Draw results" });
+        showToast("Results exported.");
+      } catch (error) {
+        if (error?.name !== "AbortError") showToast(`Export failed: ${error.message}`);
+      }
+      return;
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+  showToast(`Results exported: ${filename}`);
+}
+
+function pad(value) { return String(value).padStart(2, "0"); }
+function formatCsvLocal(date) {
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+function fileStamp(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
 }
 
 function handleExternalStorageChange(event) {

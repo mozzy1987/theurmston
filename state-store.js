@@ -107,6 +107,57 @@ export function ledgerFromBackup(candidate) {
   return normaliseLedger(candidate.ledger);
 }
 
+export const CSV_COLUMNS = Object.freeze([
+  "Session",
+  "Session status",
+  "Range",
+  "Draw order",
+  "Number",
+  "Drawn at (local)",
+  "Drawn at (UTC)",
+  "Session started (UTC)",
+  "Session ID",
+]);
+
+export function countAllDraws(ledger) {
+  return ledger.sessions.reduce((total, session) => total + session.draws.length, 0);
+}
+
+/**
+ * Every result in the browser ledger as CSV, including sessions that were
+ * cleared, so the file is a complete record of what was drawn on this device.
+ * Returns an empty string when there are no results.
+ */
+export function ledgerToCsv(ledger, { formatLocal = (date) => date.toISOString() } = {}) {
+  if (!validateLedger(ledger)) throw new Error("Cannot export invalid draw data.");
+
+  const rows = [];
+  ledger.sessions.forEach((session, index) => {
+    const status = session.id === ledger.currentSessionId ? "Current" : "Cleared";
+    for (const draw of session.draws) {
+      rows.push([
+        index + 1,
+        status,
+        `1 to ${session.range}`,
+        draw.order,
+        draw.number,
+        formatLocal(new Date(draw.drawnAt)),
+        draw.drawnAt,
+        session.createdAt,
+        session.id,
+      ]);
+    }
+  });
+
+  if (rows.length === 0) return "";
+  return `${[CSV_COLUMNS, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+}
+
+function csvCell(value) {
+  const text = String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 function isValidSession(session) {
   if (!session || typeof session !== "object") return false;
   if (typeof session.id !== "string" || !session.id || !ALLOWED_RANGES.includes(session.range)) return false;
