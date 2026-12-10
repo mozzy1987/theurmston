@@ -4,12 +4,11 @@ import {
   activateNewSession,
   appendDraw,
   buildRemainingNumbers,
-  countAllDraws,
   createEmptyLedger,
   findCurrentSession,
-  ledgerToCsv,
   loadLedger,
   saveLedger,
+  sessionToCsv,
 } from "./state-store.js";
 
 // Event-day configuration. These values can be changed in code without touching the interface.
@@ -293,7 +292,7 @@ function updateControls() {
   elements.rangeSelect.disabled = session.draws.length > 0 || isDrawing;
   elements.drawButton.disabled = isDrawing || complete || !storageAvailable;
   elements.clearButton.disabled = isDrawing || session.draws.length === 0 || !storageAvailable;
-  elements.exportButton.disabled = isDrawing || countAllDraws(ledger) === 0;
+  elements.exportButton.disabled = isDrawing || session.draws.length === 0;
   elements.drawButtonHint.hidden = complete || !storageAvailable;
   if (!storageAvailable) elements.drawButtonMeta.textContent = "Reliable browser storage required";
   if (complete) {
@@ -345,7 +344,7 @@ async function handleExport() {
 
   let csv;
   try {
-    csv = ledgerToCsv(ledger, { formatLocal: formatCsvLocal });
+    csv = sessionToCsv(session, { formatLocal: formatCsvLocal });
   } catch (error) {
     showToast(`Export failed: ${error.message}`);
     return;
