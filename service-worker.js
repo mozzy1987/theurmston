@@ -1,4 +1,4 @@
-const CACHE_NAME = "vault-draw-v15";
+const CACHE_NAME = "vault-draw-v16";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "./assets/icon.svg",
   "./assets/the-urmston.svg",
   "./assets/digi-print-logo.svg",
+  "./assets/fonts/mountains-of-christmas-latin-700-normal.woff2",
 ];
 
 self.addEventListener("install", (event) => {

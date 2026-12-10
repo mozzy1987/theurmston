@@ -8,6 +8,7 @@
     <title>Christmas Square Draw</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/fonts/mountains-of-christmas-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -15,7 +16,7 @@
       <a class="brand" href="./" aria-label="The Urmston prize draw home">
         <img class="brand-logo" src="./assets/the-urmston.svg" alt="The Urmston" />
         <span class="brand-copy">
-          <strong>Christmas Square Draw</strong>
+          <strong class="festive-title">Christmas Square Draw</strong>
           <span>Live at The Urmston</span>
         </span>
       </a>
@@ -98,7 +99,7 @@
     <section class="draw-overlay" id="draw-overlay" aria-hidden="true" aria-label="Draw result">
       <div class="overlay-brand">
         <img src="./assets/the-urmston.svg" alt="The Urmston" />
-        <span>Christmas Square Draw</span>
+        <span class="festive-title">Christmas Square Draw</span>
       </div>
       <div class="overlay-result">
         <span class="overlay-label" id="overlay-label">Drawing</span>
