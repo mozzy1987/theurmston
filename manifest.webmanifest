@@ -1,0 +1,18 @@
+{
+  "name": "The Vault Draw",
+  "short_name": "Vault Draw",
+  "description": "Secure, offline-ready prize draws for live events.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09261f",
+  "theme_color": "#124735",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

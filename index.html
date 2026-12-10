@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d3b31" />
+    <meta name="description" content="A secure, offline-ready prize draw board for live events." />
+    <title>The Vault Draw</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="The Urmston prize draw home">
+        <img class="brand-logo" src="./assets/the-urmston.svg" alt="The Urmston" />
+        <span class="brand-copy">
+          <strong>The Vault Draw</strong>
+          <span>Live at The Urmston</span>
+        </span>
+      </a>
+
+      <a class="design-credit" href="https://www.digi-print.co.uk/" target="_blank" rel="noopener" title="Designed by Digi Print">
+        <span>Designed by</span>
+        <img src="./assets/digi-print-logo.svg" alt="Digi Print" />
+      </a>
+
+    </header>
+
+    <main class="app-shell">
+      <section class="draw-stage" aria-labelledby="draw-heading">
+        <div class="stage-copy">
+          <h1 id="draw-heading">Prize draw</h1>
+          <p id="draw-title">Ready to draw</p>
+          <small id="draw-subtitle">Choose the range before the first draw.</small>
+        </div>
+
+        <div class="number-display" id="number-display" aria-live="polite" aria-atomic="true">
+          <span class="number-placeholder" id="drawn-number">—</span>
+          <span class="number-caption" id="number-caption">Awaiting first draw</span>
+        </div>
+
+        <div class="draw-controls" id="draw-controls">
+          <label class="range-control" for="range-select">
+            <span>Number range</span>
+            <span class="select-wrap">
+              <select id="range-select">
+                <option value="200" selected>1–200</option>
+                <option value="250">1–250</option>
+              </select>
+            </span>
+          </label>
+
+          <button class="draw-button" id="draw-button" type="button">
+            <span class="button-copy">
+              <strong>Draw</strong>
+              <small id="draw-button-meta">200 numbers available</small>
+            </span>
+          </button>
+
+          <button class="clear-button" id="clear-button" type="button" disabled>Clear draw</button>
+        </div>
+      </section>
+
+      <section class="board-panel" aria-labelledby="board-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="board-title">Numbers</h2>
+          </div>
+          <div class="board-stats" aria-label="Draw totals">
+            <span><strong id="drawn-count">0</strong> drawn</span>
+            <span><strong id="remaining-count">200</strong> remaining</span>
+          </div>
+        </div>
+        <div class="number-grid" id="number-grid" role="list" aria-label="All draw numbers"></div>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="panel-heading history-heading">
+          <div>
+            <h2 id="history-title">Draw history</h2>
+          </div>
+          <span class="history-total" id="history-total">0 results</span>
+        </div>
+        <ol class="history-list" id="history-list">
+          <li class="empty-history" id="empty-history">
+            <strong>No results yet</strong>
+            <small>Every draw will appear here in order.</small>
+          </li>
+        </ol>
+      </aside>
+    </main>
+
+    <section class="draw-overlay" id="draw-overlay" aria-hidden="true" aria-label="Draw result">
+      <div class="overlay-brand">
+        <img src="./assets/the-urmston.svg" alt="The Urmston" />
+        <span>The Vault Draw</span>
+      </div>
+      <div class="overlay-result">
+        <span class="overlay-label" id="overlay-label">Drawing</span>
+        <strong class="overlay-number" id="overlay-number">—</strong>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="a11y-announcer" aria-live="assertive"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
