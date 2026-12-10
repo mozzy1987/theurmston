@@ -25,9 +25,9 @@ button { color: inherit; }
 .brand-copy { display: grid; gap: 0.45rem; padding-left: clamp(1.25rem, 2.5vw, 2.5rem); border-left: 1px solid var(--line); }
 .brand-copy strong { font: 500 clamp(1.55rem, 2.4vw, 2.5rem)/1 var(--display-font); letter-spacing: 0.035em; text-transform: uppercase; }
 .brand-copy span { color: var(--gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
-.design-credit { display: flex; align-items: center; gap: 0.55rem; color: var(--muted); text-decoration: none; opacity: 0.68; }
-.design-credit span { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-.design-credit img { width: 66px; height: 36px; object-fit: contain; }
+.design-credit { display: flex; flex-shrink: 0; align-items: center; gap: clamp(0.9rem, 1.4vw, 1.5rem); color: var(--gold); text-decoration: none; }
+.design-credit span { font-size: clamp(0.72rem, 0.85vw, 0.95rem); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.design-credit img { box-sizing: content-box; width: auto; height: clamp(56px, 5vw, 84px); padding-left: clamp(0.9rem, 1.4vw, 1.5rem); border-left: 1px solid var(--line); object-fit: contain; }
 
 .app-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.3fr); gap: 1px; width: min(1920px, 100%); min-height: calc(100svh - 126px); margin: 0 auto; padding: 1px; background: var(--line); }
 .draw-stage, .board-panel, .history-panel { background: var(--green); }
@@ -148,7 +148,7 @@ h2 { margin-bottom: 0; font: 500 clamp(1.25rem, 1.8vw, 1.7rem)/1 var(--display-f
   .brand-copy strong { font-size: 1rem; }
   .brand-copy span { font-size: 0.55rem; letter-spacing: 0.11em; }
   .design-credit span { display: none; }
-  .design-credit img { width: 48px; height: 28px; }
+  .design-credit img { height: 36px; padding-left: 0; border-left: 0; }
   .draw-overlay { padding: 1rem; }
   .overlay-brand { gap: 0.75rem; min-height: 66px; }
   .overlay-brand img { width: 112px; height: 58px; }
@@ -183,6 +183,7 @@ h2 { margin-bottom: 0; font: 500 clamp(1.25rem, 1.8vw, 1.7rem)/1 var(--display-f
   html, body { height: 100%; overflow: hidden; }
   .topbar { height: var(--tv-header-height); min-height: 0; padding-block: clamp(0.35rem, 1.2vh, 0.9rem); }
   .brand-logo { height: min(9svh, 96px); }
+  .design-credit img { height: min(7svh, 84px); }
   .app-shell {
     height: calc(100svh - var(--tv-header-height));
     min-height: 0;
