@@ -107,8 +107,11 @@ h2 { margin-bottom: 0; font: 500 clamp(1.25rem, 1.8vw, 1.7rem)/1 var(--display-f
 }
 .draw-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
 .overlay-brand { display: flex; align-items: center; gap: 1.5rem; min-height: 80px; border-bottom: 2px solid var(--gold); }
-.overlay-brand img { width: clamp(150px, 15vw, 260px); height: clamp(68px, 8vw, 115px); object-fit: contain; }
-.overlay-brand span { padding-left: 1.5rem; border-left: 1px solid var(--line); font: 500 clamp(1.2rem, 2.2vw, 2.4rem)/1 var(--display-font); letter-spacing: 0.04em; text-transform: uppercase; }
+.overlay-brand > img { width: clamp(150px, 15vw, 260px); height: clamp(68px, 8vw, 115px); object-fit: contain; }
+.overlay-brand > span { padding-left: 1.5rem; border-left: 1px solid var(--line); font: 500 clamp(1.2rem, 2.2vw, 2.4rem)/1 var(--display-font); letter-spacing: 0.04em; text-transform: uppercase; }
+.overlay-credit { display: flex; align-items: center; justify-content: center; gap: clamp(0.9rem, 1.4vw, 1.6rem); margin-top: clamp(1.25rem, 4.5vh, 3.25rem); color: var(--gold); }
+.overlay-credit span { font-size: clamp(0.8rem, 1vw, 1.15rem); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.overlay-credit img { box-sizing: content-box; width: auto; height: clamp(44px, min(8vh, 6.5vw), 92px); padding-left: clamp(0.9rem, 1.4vw, 1.6rem); border-left: 1px solid var(--line); object-fit: contain; }
 .overlay-result { display: grid; place-items: center; align-content: center; min-height: 0; text-align: center; }
 .overlay-label { color: var(--gold); font-size: clamp(1rem, 1.6vw, 1.6rem); font-weight: 900; letter-spacing: 0.24em; text-transform: uppercase; }
 .overlay-number { font: 500 clamp(10rem, min(55vw, 55vh), 34rem)/0.8 var(--display-font); letter-spacing: -0.025em; }
@@ -151,8 +154,11 @@ h2 { margin-bottom: 0; font: 500 clamp(1.25rem, 1.8vw, 1.7rem)/1 var(--display-f
   .design-credit img { height: 36px; padding-left: 0; border-left: 0; }
   .draw-overlay { padding: 1rem; }
   .overlay-brand { gap: 0.75rem; min-height: 66px; }
-  .overlay-brand img { width: 112px; height: 58px; }
-  .overlay-brand span { padding-left: 0.75rem; font-size: 1rem; }
+  .overlay-brand > img { width: 112px; height: 58px; }
+  .overlay-brand > span { padding-left: 0.75rem; font-size: 1rem; }
+  .overlay-credit { gap: 0.75rem; }
+  .overlay-credit span { font-size: 0.7rem; }
+  .overlay-credit img { height: 44px; padding-left: 0.75rem; }
   .overlay-number { font-size: clamp(9rem, 58vw, 16rem); }
   .app-shell { min-height: calc(100svh - 88px); }
   .draw-stage { display: flex; flex-direction: column; text-align: center; padding: 1.25rem 0.85rem; }
