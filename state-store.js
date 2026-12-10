@@ -42,7 +42,7 @@ export function validateLedger(candidate) {
 }
 
 export function normaliseLedger(candidate) {
-  if (!validateLedger(candidate)) throw new Error("This is not a valid Vault Draw backup.");
+  if (!validateLedger(candidate)) throw new Error("This is not a valid draw backup.");
   return structuredCloneSafe(candidate);
 }
 

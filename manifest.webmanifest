@@ -1,6 +1,6 @@
 {
-  "name": "The Vault Draw",
-  "short_name": "Vault Draw",
+  "name": "Christmas Square Draw",
+  "short_name": "Square Draw",
   "description": "Secure, offline-ready prize draws for live events.",
   "start_url": "./",
   "scope": "./",

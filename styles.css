@@ -113,7 +113,7 @@ h2 { margin-bottom: 0; font: 500 clamp(1.25rem, 1.8vw, 1.7rem)/1 var(--display-f
 .overlay-credit span { font-size: clamp(0.8rem, 1vw, 1.15rem); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 .overlay-credit img { box-sizing: content-box; width: auto; height: clamp(44px, min(8vh, 6.5vw), 92px); padding-left: clamp(0.9rem, 1.4vw, 1.6rem); border-left: 1px solid var(--line); object-fit: contain; }
 .overlay-result { display: grid; place-items: center; align-content: center; min-height: 0; text-align: center; }
-.overlay-label { color: var(--gold); font-size: clamp(1rem, 1.6vw, 1.6rem); font-weight: 900; letter-spacing: 0.24em; text-transform: uppercase; }
+.overlay-label { margin-bottom: clamp(1.25rem, 3.5vh, 2.75rem); color: var(--gold); font-size: clamp(1rem, 1.6vw, 1.6rem); font-weight: 900; letter-spacing: 0.24em; text-transform: uppercase; }
 .overlay-number { font: 500 clamp(10rem, min(55vw, 55vh), 34rem)/0.8 var(--display-font); letter-spacing: -0.025em; }
 .draw-overlay.cycling .overlay-number { animation: number-flicker 120ms linear infinite alternate; color: var(--cream-soft); }
 .draw-overlay.result-shown .overlay-number { animation: result-arrive 480ms cubic-bezier(.2,.8,.2,1); color: var(--cream); }

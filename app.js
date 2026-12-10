@@ -1,4 +1,5 @@
 import { createNumberPool, drawFromPool, pickDisplayNumber } from "./draw-engine.js";
+import { playClick, prepareSound } from "./sound.js";
 import {
   STORAGE_KEY,
   activateNewSession,
@@ -88,6 +89,7 @@ function bindEvents() {
 async function handleDraw() {
   if (isDrawing || remainingNumbers.length === 0) return;
   isDrawing = true;
+  prepareSound(); // Must run inside the tap/key press so iPads allow sound.
   elements.drawButton.disabled = true;
   elements.clearButton.disabled = true;
   elements.exportButton.disabled = true;
@@ -172,10 +174,13 @@ async function playDrawSequence(result) {
   // drawn never flash up on screen. The result itself was fixed before this point.
   const rollPool = [...remainingNumbers, result];
   let shown = null;
+  let frame = 0;
   const startedAt = performance.now();
   while (performance.now() - startedAt < CONFIG.shuffleAnimationMs) {
     shown = pickDisplayNumber(rollPool, shown);
     elements.overlayNumber.textContent = String(shown);
+    playClick(frame);
+    frame += 1;
     await wait(CONFIG.shuffleFrameMs);
   }
 
@@ -354,7 +359,7 @@ async function handleExport() {
     return;
   }
 
-  const filename = `vault-draw-results-${fileStamp(new Date())}.csv`;
+  const filename = `christmas-square-draw-results-${fileStamp(new Date())}.csv`;
   // The byte-order mark makes Excel open the file as UTF-8.
   const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
 
@@ -363,7 +368,7 @@ async function handleExport() {
     const file = new File([blob], filename, { type: "text/csv" });
     if (navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: "Vault Draw results" });
+        await navigator.share({ files: [file], title: "Christmas Square Draw results" });
         showToast("Results exported.");
       } catch (error) {
         if (error?.name !== "AbortError") showToast(`Export failed: ${error.message}`);

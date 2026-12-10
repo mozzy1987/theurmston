@@ -1,4 +1,4 @@
-# The Vault Draw
+# Christmas Square Draw
 
 A focused, static TV prize-draw board for The Urmston. It has no server, paid service, build step or third-party dependency.
 
@@ -14,6 +14,7 @@ The interface uses The Urmston's official cream wordmark and green, cream and br
 - Use the protected **Clear draw** button to begin a fresh session; a confirmation prevents accidental clearing and the previous session remains stored.
 - Show the current result, full number grid and ordered draw history in a responsive TV layout.
 - Fit the complete 1–200 or 1–250 board into one landscape TV viewport without page scrolling.
+- A clicking sound plays while the numbers roll (generated in code, no audio files). It plays through the iPad's audio output (the TV over HDMI), follows the iPad volume, and is silent if the iPad is muted.
 - Press `Space` (or `Enter`) to draw; the Draw button shows this hint. The shortcut always means Draw, even if Clear draw or Export CSV still has focus after being clicked, and holding the key down does not queue extra draws.
 - Use **Export CSV** in the Draw history panel to download the results of the current draw only (draw order, number, local and UTC time, range). After **Clear draw**, the export starts again from the new draw. On an iPad running from the Home Screen it opens the share sheet so the file can be saved to Files, AirDropped or emailed.
 - Cache the complete app locally for offline use after one successful online visit.

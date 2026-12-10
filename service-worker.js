@@ -1,4 +1,4 @@
-const CACHE_NAME = "vault-draw-v14";
+const CACHE_NAME = "vault-draw-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./app.js",
   "./draw-engine.js",
   "./state-store.js",
+  "./sound.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/the-urmston.svg",
