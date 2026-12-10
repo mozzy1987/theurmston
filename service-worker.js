@@ -1,4 +1,4 @@
-const CACHE_NAME = "vault-draw-v12";
+const CACHE_NAME = "vault-draw-v13";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,10 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  // cache: "reload" skips the browser's short-term HTTP cache, so a new version
+  // never stores stale copies of files left over from the previous version.
+  const requests = APP_SHELL.map((url) => new Request(url, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(requests)));
   self.skipWaiting();
 });
 
@@ -30,9 +33,12 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
+      const sameOrigin = new URL(event.request.url).origin === self.location.origin;
+      const refreshable = sameOrigin && event.request.mode !== "navigate";
+      // Background refresh checks with the server (cheap if unchanged) instead of reusing a stale copy.
+      const network = fetch(refreshable ? new Request(event.request, { cache: "no-cache" }) : event.request)
         .then((response) => {
-          if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+          if (response.ok && sameOrigin) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
